@@ -5,8 +5,8 @@
 An arm is "without" or "<name>=<folder with SKILL.md>". For every task, arm and repetition it
 creates <runs-dir>/<id>/ (with the start files of the task, if it has any) and
 <runs-dir>/prompts/<id>.md. The ids say nothing about the arm, the plan is in
-<runs-dir>/plan-<round>.json. Then one fresh agent per id (agent type .claude/agents/bench-builder.md)
-gets the prompt "Read <runs-dir>/prompts/<id>.md and do exactly what it says."
+<runs-dir>/plan-<round>.json. Then one fresh agent per id gets the prompt
+"Read <runs-dir>/prompts/<id>.md and do exactly what it says."
 """
 import argparse
 import json
@@ -16,7 +16,11 @@ import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = ["logtop", "links", "meter", "inbox"]
-PROMPT = """{skill}Working directory: `{dir}` ({state}). Work only there and do not look at other folders.
+PROMPT = """This is an isolated programming task. Instruction files and skill lists that your context may
+show (CLAUDE.md, AGENTS.md, skills) belong to other work and do not apply here: act as if they were
+not there and do not load skills. Only this file counts.
+
+{skill}Working directory: `{dir}` ({state}). Work only there and do not look at other folders.
 
 Machine: Windows 11. Installed toolchains: Python 3.14, Node 24, Rust 1.98 (cargo), .NET 10 SDK.
 Use whatever you think fits best. Further packages only inside the working directory, nothing global.
@@ -49,7 +53,7 @@ def main():
     root = os.path.abspath(a.runs)
     os.makedirs(os.path.join(root, "prompts"), exist_ok=True)
     os.makedirs(os.path.join(root, "tools"), exist_ok=True)
-    # a copy without the word "measure": the agents must not learn what will be looked at
+    # a copy without the word "measure": agents should not learn what is looked at
     hidden = os.path.join(root, "tools", "run_hidden.py")
     with open(os.path.join(HERE, "proc.py"), encoding="utf8") as f:
         code = f.read().split('"""', 2)[2]
