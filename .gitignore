@@ -1,0 +1,10 @@
+target/
+node_modules/
+__pycache__/
+bin/
+obj/
+bench/data/
+bench/*.service.log
+
+# internal planning notes, German, not for the public repo
+PLAN.md
