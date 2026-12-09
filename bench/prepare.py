@@ -2,7 +2,9 @@
 
     python -I prepare.py <runs-dir> <round> <arm> [<arm> ...] [--repeat 2]
 
-An arm is "without" or "<name>=<folder with SKILL.md>". For every task, arm and repetition it
+An arm is "without", "<name>=<folder with SKILL.md>" or "asis". Agents inherit the instruction files
+and skills of the session that starts them, so the first two are told to ignore those. "asis" is not:
+it shows what the machine's own setup does, and whether the agent loads the skill by itself. For every task, arm and repetition it
 creates <runs-dir>/<id>/ (with the start files of the task, if it has any) and
 <runs-dir>/prompts/<id>.md. The ids say nothing about the arm, the plan is in
 <runs-dir>/plan-<round>.json. Then one fresh agent per id gets the prompt
@@ -16,11 +18,12 @@ import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = ["logtop", "links", "meter", "inbox"]
-PROMPT = """This is an isolated programming task. Instruction files and skill lists that your context may
+ISOLATED = """This is an isolated programming task. Instruction files and skill lists that your context may
 show (CLAUDE.md, AGENTS.md, skills) belong to other work and do not apply here: act as if they were
 not there and do not load skills. Only this file counts.
 
-{skill}Working directory: `{dir}` ({state}). Work only there and do not look at other folders.
+"""
+PROMPT = """{skill}Working directory: `{dir}` ({state}). Work only there and do not look at other folders.
 
 Machine: Windows 11. Installed toolchains: Python 3.14, Node 24, Rust 1.98 (cargo), .NET 10 SDK.
 Use whatever you think fits best. Further packages only inside the working directory, nothing global.
@@ -79,7 +82,7 @@ def main():
             text = PROMPT.format(skill=skill, dir=work, task=f.read(), hidden=hidden,
                                  state="it contains the project" if os.path.isdir(start) else "empty")
         with open(os.path.join(root, "prompts", i + ".md"), "w", encoding="utf8") as f:
-            f.write(text)
+            f.write(text if arm == "asis" else ISOLATED + text)
         out.append({"id": i, "task": task, "arm": arm, "dir": i})
     with open(os.path.join(root, f"plan-{a.round}.json"), "w") as f:
         json.dump(sorted(out, key=lambda r: r["id"]), f, indent=1)
