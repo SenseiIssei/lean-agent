@@ -261,7 +261,7 @@ def compare(t, ts):
         b.append(f'<g filter="url(#wobble)"><rect x="{bx}" y="{y + 22}" width="{bw}" height="28" rx="3" '
                  f'fill="url(#dotsB)" stroke="{t["blue"]}" stroke-width="2.4"/></g>')
         b.append(ts.text(av, bx + bw + 16, y + 44, 22, t["ink"]))
-    b.append(ts.text("Median of 3 runs, Windows 11, 16 cores. Every run is in bench/results.jsonl.",
+    b.append(ts.text("Median of 3 runs, Windows 11, 16 cores. Every run is in bench/results/errwatch.jsonl.",
                      74, 512, 16, t["soft"]))
     return page(t, ts, w, h, "".join(b))
 
