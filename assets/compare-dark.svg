@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+<defs>
+<filter id="rough" x="-3%" y="-10%" width="106%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="soft" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0924"/><stop offset="1" stop-color="#1d1340"/></linearGradient>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#141033"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8c7fd9" stroke-width="3"/></pattern>
+</defs>
+<style>text{font-family:'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif}.m{font-family:'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace;white-space:pre}.j{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif}</style>
+<clipPath id="card"><rect width="1200" height="460" rx="18"/></clipPath>
+<g clip-path="url(#card)">
+<rect width="1200" height="460" fill="url(#sky)"/>
+<g fill="#f6efdc"><circle cx="954" cy="434" r="0.6" opacity="0.85"/><circle cx="159" cy="447" r="0.6" opacity="0.4"/><circle cx="928" cy="442" r="0.8" opacity="0.4"/><circle cx="347" cy="442" r="0.8" opacity="0.4"/><circle cx="724" cy="2" r="1.0" opacity="0.25"/><circle cx="68" cy="449" r="0.6" opacity="0.6"/><circle cx="1014" cy="8" r="1.3" opacity="0.6"/><circle cx="748" cy="439" r="0.6" opacity="0.4"/><circle cx="1116" cy="433" r="1.0" opacity="0.6"/><circle cx="1174" cy="96" r="1.0" opacity="0.4"/><circle cx="408" cy="425" r="0.6" opacity="0.6"/></g>
+<text x="48" y="64" font-size="26" font-weight="700" fill="#f6efdc">Same task, same model. Only the skill differs.</text><text x="48" y="94" font-size="16" fill="#9d95c4">A log watcher with a small HTTP API, built twice by the same agent, measured by the same harness.</text>
+<g filter="url(#soft)"><rect x="48" y="118" width="26" height="14" fill="url(#hatch)" stroke="#8c7fd9" stroke-width="1.6"/><rect x="318" y="118" width="26" height="14" fill="#5fe1d2"/></g><text x="84" y="131" font-size="15" fill="#f6efdc">without the skill: Python</text><text x="354" y="131" font-size="15" fill="#f6efdc" font-weight="700">with the skill: Rust</text>
+<line x1="48" y1="156" x2="1152" y2="156" stroke="#2c2360" stroke-width="1"/>
+<text x="48" y="194" font-size="19" font-weight="700" fill="#f6efdc">Memory while idle</text><text class="m" x="48" y="218" font-size="13" fill="#9d95c4">private bytes</text>
+<g filter="url(#soft)"><rect x="340" y="174" width="600" height="24" fill="url(#hatch)" stroke="#8c7fd9" stroke-width="1.8"/>
+<rect x="340" y="206" width="34.8" height="24" fill="#5fe1d2"/></g>
+<text class="m" x="952" y="192" font-size="15" fill="#f6efdc">15.5 MB</text><text class="m" x="386.8" y="224" font-size="15" font-weight="700" fill="#5fe1d2">0.9 MB</text>
+<text x="1152" y="208" font-size="30" font-weight="800" text-anchor="end" fill="#5fe1d2">17×</text><text x="1152" y="228" font-size="14" text-anchor="end" fill="#9d95c4">less</text>
+<line x1="48" y1="240" x2="1152" y2="240" stroke="#2c2360" stroke-width="1"/>
+<text x="48" y="278" font-size="19" font-weight="700" fill="#f6efdc">Peak memory</text><text class="m" x="48" y="302" font-size="13" fill="#9d95c4">while reading a 280 MB log</text>
+<g filter="url(#soft)"><rect x="340" y="258" width="600" height="24" fill="url(#hatch)" stroke="#8c7fd9" stroke-width="1.8"/>
+<rect x="340" y="290" width="19.6" height="24" fill="#5fe1d2"/></g>
+<text class="m" x="952" y="276" font-size="15" fill="#f6efdc">27.6 MB</text><text class="m" x="371.6" y="308" font-size="15" font-weight="700" fill="#5fe1d2">0.9 MB</text>
+<text x="1152" y="292" font-size="30" font-weight="800" text-anchor="end" fill="#5fe1d2">31×</text><text x="1152" y="312" font-size="14" text-anchor="end" fill="#9d95c4">less</text>
+<line x1="48" y1="324" x2="1152" y2="324" stroke="#2c2360" stroke-width="1"/>
+<text x="48" y="362" font-size="19" font-weight="700" fill="#f6efdc">CPU while idle</text><text class="m" x="48" y="386" font-size="13" fill="#9d95c4">cycles per second</text>
+<g filter="url(#soft)"><rect x="340" y="342" width="600" height="24" fill="url(#hatch)" stroke="#8c7fd9" stroke-width="1.8"/>
+<circle cx="346" cy="386" r="6" fill="none" stroke="#5fe1d2" stroke-width="2.4"/></g>
+<text class="m" x="952" y="360" font-size="15" fill="#f6efdc">5,156,190</text><text class="m" x="362.0" y="392" font-size="15" font-weight="700" fill="#5fe1d2">0</text>
+<text x="1152" y="378" font-size="28" font-weight="800" text-anchor="end" fill="#5fe1d2">asleep</text>
+<text class="m" x="48" y="436" font-size="13" fill="#9d95c4">Median of 3 runs, Windows 11, 16 cores. Every run is in bench/results.jsonl.</text>
+</g></svg>
