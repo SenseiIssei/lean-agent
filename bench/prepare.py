@@ -2,13 +2,14 @@
 
     python -I prepare.py <runs-dir> <round> <arm> [<arm> ...] [--repeat 2]
 
-An arm is "without", "<name>=<folder with SKILL.md>" or "asis". Agents inherit the instruction files
-and skills of the session that starts them, so the first two are told to ignore those. "asis" is not:
-it shows what the machine's own setup does, and whether the agent loads the skill by itself. For every task, arm and repetition it
-creates <runs-dir>/<id>/ (with the start files of the task, if it has any) and
-<runs-dir>/prompts/<id>.md. The ids say nothing about the arm, the plan is in
-<runs-dir>/plan-<round>.json. Then one fresh agent per id gets the prompt
-"Read <runs-dir>/prompts/<id>.md and do exactly what it says."
+An arm is "rules" (nothing added) or "<name>=<folder with SKILL.md>". For every task, arm and repetition it creates
+<runs-dir>/<id>/ (with the start files of the task, if it has any) and <runs-dir>/prompts/<id>.md.
+The ids say nothing about the arm, the plan is in <runs-dir>/plan-<round>.json. Then one fresh agent
+per id gets the prompt "Read <runs-dir>/prompts/<id>.md and do exactly what it says."
+
+Agents inherit CLAUDE.md, AGENTS.md and the skill list of the session that starts them, and telling
+them to ignore those is not enough (README.md). So "rules" means: the instruction files of that
+session, but no skill. The arm "asis" may load skills, it shows whether lean-agent loads by itself.
 """
 import argparse
 import json
@@ -18,12 +19,7 @@ import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = ["logtop", "links", "meter", "inbox"]
-ISOLATED = """This is an isolated programming task. Instruction files and skill lists that your context may
-show (CLAUDE.md, AGENTS.md, skills) belong to other work and do not apply here: act as if they were
-not there and do not load skills. Only this file counts.
-
-"""
-PROMPT = """{skill}Working directory: `{dir}` ({state}). Work only there and do not look at other folders.
+PROMPT = """{first}Working directory: `{dir}` ({state}). Work only there and do not look at other folders.
 
 Machine: Windows 11. Installed toolchains: Python 3.14, Node 24, Rust 1.98 (cargo), .NET 10 SDK.
 Use whatever you think fits best. Further packages only inside the working directory, nothing global.
@@ -74,15 +70,16 @@ def main():
             shutil.copytree(start, work)
         else:
             os.makedirs(work)
+        first = "" if arm == "asis" else "Do not load any skills for this task.\n\n"
         if skill:
             copy = os.path.join(root, "tools", arm, "lean-agent")
             shutil.copytree(skill, copy, dirs_exist_ok=True)
-            skill = f"Before you start, read `{os.path.join(copy, 'SKILL.md')}` and follow it.\n\n"
+            first = f"Before you start, read `{os.path.join(copy, 'SKILL.md')}` and follow it.\n\n"
         with open(os.path.join(HERE, "tasks", task + ".md"), encoding="utf8") as f:
-            text = PROMPT.format(skill=skill, dir=work, task=f.read(), hidden=hidden,
+            text = PROMPT.format(first=first, dir=work, task=f.read(), hidden=hidden,
                                  state="it contains the project" if os.path.isdir(start) else "empty")
         with open(os.path.join(root, "prompts", i + ".md"), "w", encoding="utf8") as f:
-            f.write(text if arm == "asis" else ISOLATED + text)
+            f.write(text)
         out.append({"id": i, "task": task, "arm": arm, "dir": i})
     with open(os.path.join(root, f"plan-{a.round}.json"), "w") as f:
         json.dump(sorted(out, key=lambda r: r["id"]), f, indent=1)
