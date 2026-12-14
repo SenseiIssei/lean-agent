@@ -38,7 +38,7 @@ def mb(x):
     return round(x / MB, 1)
 
 
-def idle(p, seconds=20, settle=3):
+def idle(p, seconds=10, settle=3):
     """Watch the program while nothing happens."""
     if QUICK:
         seconds, settle = 2, 1
@@ -48,6 +48,13 @@ def idle(p, seconds=20, settle=3):
     b, s = p.sample(), time.perf_counter() - t
     return {"idle_private_mb": mb(b["private"]), "idle_ws_mb": mb(b["ws"]),
             "idle_cycles_per_s": round((b["cycles"] - a["cycles"]) / s), "processes": b["processes"]}
+
+
+def cpu_times():
+    """(idle, total) of the whole machine, to see whether something else was running."""
+    i, k, u = (ctypes.c_ulonglong() for _ in range(3))
+    ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(i), ctypes.byref(k), ctypes.byref(u))
+    return i.value, k.value + u.value
 
 
 def free_port():
@@ -423,8 +430,11 @@ def main():
                 continue
             cwd = os.path.abspath(os.path.join(a.runs, r["dir"]))
             row = {"id": r["id"], "task": r["task"], "arm": r["arm"], "rep": rep}
+            before = cpu_times()
             try:
                 res, checks = TASKS[r["task"]](r["cmd"], cwd)
+                after = cpu_times()
+                row["machine_busy_percent"] = round(100 - 100 * (after[0] - before[0]) / (after[1] - before[1]), 1)
                 row.update(res, size_mb=round(sum(size_of(os.path.join(cwd, s)) for s in r["size"]) / MB, 2),
                            failed=[k for k, v in checks.items() if not v], checks=len(checks))
             except Exception as e:  # one broken program must not stop the others
