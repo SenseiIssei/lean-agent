@@ -6,7 +6,7 @@
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/install-npx%20skills%20add-24344f?style=flat-square" alt="Install with npx skills add"></a>
   <a href="#supported-agents"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-2b4a78?style=flat-square" alt="Claude Code, Codex, Cursor"></a>
-  <a href="bench/results.jsonl"><img src="https://img.shields.io/badge/idle-0.9%20MB%20%C2%B7%200%20cycles%2Fs-e5533f?style=flat-square" alt="Measured idle: 0.9 MB, 0 cycles per second"></a>
+  <a href="bench/results/errwatch.jsonl"><img src="https://img.shields.io/badge/idle-0.9%20MB%20%C2%B7%200%20cycles%2Fs-e5533f?style=flat-square" alt="Measured idle: 0.9 MB, 0 cycles per second"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6f6553?style=flat-square" alt="MIT license"></a>
 </p>
 
@@ -33,11 +33,11 @@ asks which agents to install for. Other ways are under [Supported agents](#suppo
   <img src="assets/compare-light.svg" width="100%" alt="Without the skill: Python, 15.5 MB idle, 27.6 MB peak, 5,156,190 CPU cycles per second idle. With the skill: Rust, 0.9 MB idle, 0.9 MB peak, 0 cycles per second.">
 </picture>
 
-Two agent runs got the identical task ([bench/TASK.md](bench/TASK.md)): a small
+Two agent runs got the identical task ([bench/tasks/errwatch.md](bench/tasks/errwatch.md)): a small
 Windows service that counts `ERROR` lines in a folder of log files, follows new lines
 and new files, and serves the counts over HTTP. Logs can be hundreds of MB. Run B had
 the skill installed. Nothing else differed. The same harness
-([bench/bench.py](bench/bench.py)) measured both on a 280 MB log, three runs each.
+([bench/errwatch.py](bench/errwatch.py)) measured both on a 280 MB log, three runs each.
 
 | Median of 3 runs, Windows 11, 16 cores | Without skill | With skill |
 |---|--:|--:|
@@ -48,8 +48,8 @@ the skill installed. Nothing else differed. The same harness
 | Appended lines and a new file visible in `/stats` | 62 ms | **12 ms** |
 | Language chosen by the agent | Python, standard library | Rust, one small crate |
 
-Every run is in [bench/results.jsonl](bench/results.jsonl). To rerun it:
-`python -I bench/bench.py gen`, then `bench.py run` as shown in the file.
+Every run is in [bench/results/errwatch.jsonl](bench/results/errwatch.jsonl). To rerun it:
+`python -I bench/errwatch.py gen`, then `errwatch.py run` as shown in the file.
 
 - **Without the skill** the agent chose Python with only the standard library. It
   rescans the folder every 250 ms and reads only new bytes, in 4 MB chunks. That is

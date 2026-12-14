@@ -7,9 +7,9 @@ instructions about memory, latency or language choice. Run B additionally got
 one line telling the agent to read and follow `skills/lean-agent/SKILL.md` first.
 Nothing else differed.
 
-Measuring: `python -I bench.py gen` once, then for each program
-`python -I bench.py run <name> <workdir> -- <start command>`. Results go to
-`results.jsonl`.
+Measuring: `python -I errwatch.py gen` once, then for each program
+`python -I errwatch.py run <name> <workdir> -- <start command>`. Results go to
+`results/errwatch.jsonl`.
 
 ---
 

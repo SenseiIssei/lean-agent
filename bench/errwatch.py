@@ -1,12 +1,12 @@
-"""Benchmark harness for the errwatch task (see TASK.md). Windows only, stdlib only.
+"""Benchmark harness for the errwatch task (see tasks/errwatch.md). Windows only, stdlib only.
 
-    python -I bench.py gen                      # writes data/big.log once (about 300 MB)
-    python -I bench.py run <name> <workdir> -- <start command without the watched dir>
+    python -I errwatch.py gen                      # writes data/big.log once (about 300 MB)
+    python -I errwatch.py run <name> <workdir> -- <start command without the watched dir>
 
 For each run: copy big.log into a fresh watch dir, start the service, wait until
 /stats shows the right count (scan time), measure 20 s of idle with measure.ps1,
 append lines and add a new file, wait until /stats is right again (update latency),
-read peak private bytes, stop the service. Results are appended to results.jsonl.
+read peak private bytes, stop the service. Results are appended to results/errwatch.jsonl.
 """
 import json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 
@@ -96,7 +96,7 @@ def run(name, workdir, cmd):
         time.sleep(1)
         shutil.rmtree(watch, ignore_errors=True)
     print(json.dumps(res))
-    with open(os.path.join(HERE, "results.jsonl"), "a") as f:
+    with open(os.path.join(HERE, "results", "errwatch.jsonl"), "a") as f:
         f.write(json.dumps(res) + "\n")
 
 

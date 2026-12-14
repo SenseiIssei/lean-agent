@@ -98,7 +98,11 @@ if [ "$mode" = one-shot ]; then
     grep -v -E 'resident|real|page|swaps|block|messages|signals|context|instructions|cycles|footprint|^ *[0-9]+ +[a-z]' "$out" >&2
   elif [ -x /usr/bin/time ] && /usr/bin/time -f %M true >/dev/null 2>&1; then
     /usr/bin/time -o "$out" -f '%M %U %S' "$@"; code=$?
-    read -r peak u s < "$out"; cpu=$(awk -v u="$u" -v s="$s" 'BEGIN { print (u + s) * 1000 }')
+    # last line only: time writes a message before it when the command failed
+    read -r peak u s <<EOF
+$(tail -n 1 "$out")
+EOF
+    cpu=$(awk -v u="$u" -v s="$s" 'BEGIN { print (u + s) * 1000 }')
   else
     # no GNU time: sample the high water mark every 20 ms (can miss a very late peak)
     "$@" & child=$!; peak=0; cpu=0

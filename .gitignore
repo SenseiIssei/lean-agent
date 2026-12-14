@@ -5,6 +5,7 @@ bin/
 obj/
 bench/data/
 bench/*.service.log
+.claude/
 
 # internal planning notes, German, not for the public repo
 PLAN.md
